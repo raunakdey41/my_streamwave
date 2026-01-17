@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamWave · Jamendo Music Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/modern-css-reset/dist/reset.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-text">
+          <span class="brand-title">StreamWave</span>
+          <span class="brand-subtitle">Jamendo-powered streaming</span>
+        </div>
+      </div>
+      <div class="search-bar">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search tracks, artists, moods..."
+          autocomplete="off"
+        />
+        <button id="searchButton" aria-label="Search tracks">
+          <span>Search</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="sidebar">
+        <h2 class="section-title">Discover</h2>
+        <div class="pill-row" id="presetFilters">
+          <button data-tag="chillout" class="pill pill-active">Chill</button>
+          <button data-tag="electronic">Electronic</button>
+          <button data-tag="rock">Rock</button>
+          <button data-tag="jazz">Jazz</button>
+          <button data-tag="soundtrack">Soundtrack</button>
+        </div>
+        <div class="meta-stats">
+          <div class="stat">
+            <span class="stat-label">Tracks loaded</span>
+            <span class="stat-value" id="trackCount">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Listening now</span>
+            <span class="stat-value">~50</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="status-bar" id="statusBar" aria-live="polite"></div>
+        <ul class="track-list" id="trackList" aria-label="Search results"></ul>
+        <div class="empty-state" id="emptyState">
+          <h3>No tracks yet</h3>
+          <p>Try a search above or choose a mood preset to start listening.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="player-shell" aria-label="Now playing">
+      <div class="player-meta">
+        <div class="cover" id="coverContainer">
+          <div class="cover-placeholder">♪</div>
+          <img id="coverImage" alt="" />
+        </div>
+        <div class="meta-text">
+          <div class="title-row">
+            <span id="trackTitle" class="track-title">Nothing playing</span>
+            <span id="trackDuration" class="track-duration">00:00</span>
+          </div>
+          <span id="trackArtist" class="track-artist">Select a track to begin</span>
+        </div>
+      </div>
+
+      <div class="player-center">
+        <div class="transport">
+          <button
+            id="autoplayToggle"
+            class="icon-button"
+            aria-label="Toggle autoplay next tracks"
+          >
+            A
+          </button>
+          <button id="prevButton" class="icon-button" aria-label="Previous track">
+            &#9664;&#9664;
+          </button>
+          <button id="playPauseButton" class="play-button" aria-label="Play or pause">
+            &#9658;
+          </button>
+          <button id="nextButton" class="icon-button" aria-label="Next track">
+            &#9654;&#9654;
+          </button>
+          <button
+            id="loopToggle"
+            class="icon-button"
+            aria-label="Toggle loop current track"
+          >
+            &#10227;
+          </button>
+        </div>
+        <div class="timeline">
+          <span id="currentTime" class="time-stamp">00:00</span>
+          <input
+            id="seekBar"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            step="0.1"
+            aria-label="Seek within track"
+          />
+          <span id="remainingTime" class="time-stamp">-00:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <div class="volume">
+          <span class="volume-icon">&#128266;</span>
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0.8"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <audio id="audioElement" preload="metadata"></audio>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
+
